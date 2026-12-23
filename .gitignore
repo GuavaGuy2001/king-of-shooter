@@ -2,5 +2,6 @@
 /.cloud-attachments
 /.freebuff
 /character_concepts
+/dist
 Requirements.txt
 package-lock.json
