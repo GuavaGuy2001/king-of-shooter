@@ -1,0 +1,6 @@
+/node_modules
+/.cloud-attachments
+/.freebuff
+/character_concepts
+Requirements.txt
+package-lock.json
