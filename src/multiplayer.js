@@ -48,12 +48,34 @@ export class RoomChannel {
   }
 
   // ---------- transport ----------
+  // Pick the WebSocket URL. By default it is the current origin, so a single
+  // server that serves both the site and /ws keeps working. When the frontend
+  // is hosted on a different site (for example InfinityFree), set VITE_BACKEND_URL
+  // at build time to the backend host (for example https://kos.up.railway.app).
+  _wsUrl() {
+    const backend = (import.meta.env && import.meta.env.VITE_BACKEND_URL)
+      ? String(import.meta.env.VITE_BACKEND_URL).trim()
+      : '';
+    if (backend) {
+      let u = backend.replace(/\/+$/, '');
+      if (/^https:\/\//i.test(u)) u = u.replace(/^https:\/\//i, 'wss://');
+      else if (/^http:\/\//i.test(u)) u = u.replace(/^http:\/\//i, 'ws://');
+      else if (!/^wss?:\/\//i.test(u)) {
+        const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
+        u = `${proto}://${u}`;
+      }
+      if (!/\/ws$/i.test(u)) u += '/ws';
+      return u;
+    }
+    const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
+    return `${proto}://${window.location.host}/ws`;
+  }
+
   _connect() {
     if (this._disposed || this.ws) return;
-    const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
     let ws;
     try {
-      ws = new WebSocket(`${proto}://${window.location.host}/ws`);
+      ws = new WebSocket(this._wsUrl());
     } catch {
       this._enableFallback();
       return;
