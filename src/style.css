@@ -75,18 +75,18 @@ h1, h2, h3, h4, p { margin: 0; }
 
 /* ---------- Nameplates (CSS2D) ---------- */
 .nameplate {
-  display: flex; align-items: center; gap: 6px; padding: 3px 9px 3px 7px;
-  background: rgba(10, 12, 14, 0.78); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 2px;
-  font-family: var(--font-head); font-weight: 700; font-size: 16px; letter-spacing: 0.045em; line-height: 1.15;
-  color: #f4efe6; white-space: nowrap; pointer-events: none; user-select: none; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  display: flex; align-items: center; gap: 4px; padding: 0;
+  background: none; border: none; border-radius: 0;
+  font-family: var(--font-head); font-weight: 700; font-size: 14px; letter-spacing: 0.04em; line-height: 1.1;
+  color: #f4efe6; white-space: nowrap; pointer-events: none; user-select: none;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
 }
-.nameplate.team-alpha { border-left: 3px solid var(--alpha); }
-.nameplate.team-bravo { border-left: 3px solid var(--bravo); }
-.nameplate.is-human { background: rgba(22, 26, 30, 0.94); border-color: rgba(255, 176, 58, 0.65); color: #fff; }
-.nameplate .np-icon { display: inline-flex; width: 15px; height: 15px; }
+.nameplate.team-alpha { color: var(--alpha); }
+.nameplate.team-bravo { color: var(--bravo); }
+.nameplate .np-icon { display: inline-flex; width: 13px; height: 13px; }
 .nameplate.is-human .np-icon { color: var(--amber); }
 .nameplate.is-bot .np-icon { color: #98a2ab; }
-.nameplate .np-handle { font-family: var(--font-body); font-weight: 600; font-size: 10px; color: #cfd5da; opacity: 0.8; letter-spacing: 0; margin-left: 1px; }
+.nameplate .np-handle { font-family: var(--font-body); font-weight: 600; font-size: 10px; color: #cfd5da; opacity: 0.85; letter-spacing: 0; margin-left: 2px; }
 .nameplate .np-name { max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- Loading ---------- */
