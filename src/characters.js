@@ -1028,93 +1028,6 @@ function buildPumpman() {
 }
 
 function buildJewysol() {
-  const skin = M(0xc89169, { roughness: 0.58 });
-  const skinD = M(0xb27b55, { roughness: 0.6 });
-  const hair = M(0x17120f, { roughness: 0.9 });
-  const shirt = M(0xf1f0ea, { roughness: 0.82 });
-  const tallitMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: getTex().tallit, roughness: 0.92 });
-  const stripe = M(0x273b66, { roughness: 0.82 });
-  const kippah = M(0x2e62b7, { roughness: 0.78 });
-  const black = M(0x15161a, { roughness: 0.85 });
-  const rig = createRig({ height: 1.82, armMat: shirt, foreMat: shirt, handMat: skin, legMat: black, shinMat: black, footMat: M(0x111215, { roughness: 0.5 }), upperArmR: 0.07, forearmR: 0.058, thighR: 0.1, shinR: 0.08, handR: 0.06 });
-  rig.root.scale.setScalar(0.97);
-  rig.torso.rotation.x = 0.07;
-  const { torso, body, head, kneeL, kneeR } = rig;
-
-  // White shirt torso.
-  rbox(torso, 0.39, 0.52, 0.23, 0.1, shirt, 0, 0.27, 0);
-  cyl(torso, 0.065, 0.08, 0.13, skin, 0, 0.55, 0);
-  // Shirt placket + buttons.
-  rbox(torso, 0.035, 0.48, 0.02, 0.008, M(0xe4e2dc), 0, 0.26, -0.12);
-  for (let i = 0; i < 4; i++) sphere(torso, 0.013, M(0xcdcac2), 0, 0.4 - i * 0.095, -0.135, 1, 1, 0.5, 8, 6);
-  // Belt, pants top.
-  rbox(torso, 0.35, 0.055, 0.26, 0.02, black, 0, 0.03, 0);
-  rbox(torso, 0.065, 0.055, 0.025, 0.008, M(0xb9bcc0, { metalness: 0.8, roughness: 0.35 }), 0, 0.03, -0.135);
-
-  // Tallit: shoulder wrap, back panel, two front panels with stripes and fringes.
-  rbox(torso, 0.5, 0.13, 0.31, 0.055, tallitMat, 0, 0.47, 0.0);
-  rbox(torso, 0.15, 0.13, 0.32, 0.05, tallitMat, -0.21, 0.42, 0.0, 0, 0, 0.18);
-  rbox(torso, 0.15, 0.13, 0.32, 0.05, tallitMat, 0.21, 0.42, 0.0, 0, 0, -0.18);
-  // Front hanging panels.
-  for (const sx of [-1, 1]) {
-    rbox(torso, 0.14, 0.7, 0.035, 0.02, tallitMat, sx * 0.155, 0.15, -0.135, 0.02, sx * 0.12, 0);
-    rbox(torso, 0.142, 0.035, 0.04, 0.008, stripe, sx * 0.155, -0.11, -0.137, 0.02, sx * 0.12, 0);
-    rbox(torso, 0.142, 0.022, 0.04, 0.008, stripe, sx * 0.155, -0.155, -0.137, 0.02, sx * 0.12, 0);
-    for (let i = -2; i <= 2; i++) cyl(torso, 0.006, 0.005, 0.085, tallitMat, sx * 0.155 + i * 0.025, -0.235, -0.135, 0, 0, i * 0.04, 6);
-  }
-  // Back panel.
-  rbox(torso, 0.43, 0.83, 0.035, 0.025, tallitMat, 0, 0.1, 0.14, -0.045);
-  rbox(torso, 0.43, 0.04, 0.04, 0.008, stripe, 0, -0.2, 0.158, -0.045);
-  rbox(torso, 0.43, 0.024, 0.04, 0.008, stripe, 0, -0.25, 0.16, -0.045);
-  for (let i = -8; i <= 8; i++) cyl(body, 0.006, 0.005, 0.075, tallitMat, i * 0.026, 0.2, 0.155, -0.05, 0, 0, 6);
-
-  // Shoes.
-  for (const knee of [kneeL, kneeR]) {
-    rbox(knee, 0.2, 0.1, 0.33, 0.045, M(0x111215, { roughness: 0.45 }), 0, -0.475, -0.065);
-    rbox(knee, 0.205, 0.03, 0.34, 0.012, M(0x08090a), 0, -0.525, -0.065);
-  }
-
-  // Head: bald top, curly side hair, big beard, large nose, blue kippah.
-  sphere(head, 0.153, skin, 0, 0.17, -0.025, 0.92, 1.06, 0.98);
-  sphere(head, 0.15, skinD, 0, 0.2, -0.015, 0.88, 0.9, 0.92);
-  // Curly side hair clusters.
-  const curls = [[-0.135, 0.25, 0.02, 0.06], [0.135, 0.25, 0.02, 0.06], [-0.145, 0.19, 0.045, 0.055], [0.145, 0.19, 0.045, 0.055], [-0.12, 0.16, 0.075, 0.06], [0.12, 0.16, 0.075, 0.06], [0, 0.2, 0.11, 0.08], [-0.07, 0.22, 0.09, 0.065], [0.07, 0.22, 0.09, 0.065]];
-  curls.forEach(([x, y, z, r], i) => sphere(head, r, i % 2 ? hair : M(0x211915), x, y, z, 1, 1, 1, 12, 10));
-  // Kippah.
-  sphere(head, 0.08, kippah, 0, 0.312, 0.0, 1, 0.36, 1, 18, 10);
-  // Bushy beard clusters.
-  sphere(head, 0.14, hair, 0, 0.04, -0.085, 1.06, 1.02, 0.85, 22, 16);
-  sphere(head, 0.085, M(0x1d1612), 0, 0.0, -0.13, 1.15, 1.05, 0.75, 18, 12);
-  for (let i = -2; i <= 2; i++) {
-    const sx = i / 2;
-    sphere(head, 0.062, i % 2 ? hair : M(0x211915), sx * 0.105, 0.07 - Math.abs(sx) * 0.02, -0.115, 1, 1.15, 0.85, 14, 10);
-    sphere(head, 0.05, M(0x211915), sx * 0.065, -0.025, -0.1, 1, 1.1, 0.8, 12, 9);
-    sphere(head, 0.042, hair, sx * 0.125, 0.11, -0.075, 1, 1.1, 0.9, 12, 9);
-  }
-  // Mustache and an open, smiling mouth with a flash of teeth.
-  rbox(head, 0.085, 0.036, 0.045, 0.018, hair, -0.046, 0.112, -0.17, 0.1, 0, 0.35);
-  rbox(head, 0.085, 0.036, 0.045, 0.018, hair, 0.046, 0.112, -0.17, 0.1, 0, -0.35);
-  sphere(head, 0.05, M(0x2a0f0a, { roughness: 0.65 }), 0, 0.06, -0.197, 1.35, 0.5, 0.36, 18, 12);
-  rbox(head, 0.082, 0.024, 0.015, 0.006, M(0xf2ecdf, { roughness: 0.4 }), 0, 0.078, -0.217);
-  for (let i = -2; i <= 2; i++) rbox(head, 0.005, 0.024, 0.006, 0.002, M(0xb5ab98), i * 0.016, 0.078, -0.226);
-  // Big nose.
-  sphere(head, 0.046, skinD, 0, 0.158, -0.17, 1.05, 1.15, 1.45, 16, 12);
-  sphere(head, 0.05, skinD, 0, 0.12, -0.185, 1.2, 0.8, 1.1, 16, 12);
-  // Eyes and heavy expressive brows, seated proud of the face.
-  eye(head, -0.058, 0.212, -0.163, { sclera: 0xf4eee4, iris: 0x3b2a1d, size: 0.036, irisScale: 0.56, pupilScale: 0.38 });
-  eye(head, 0.058, 0.212, -0.163, { sclera: 0xf4eee4, iris: 0x3b2a1d, size: 0.036, irisScale: 0.56, pupilScale: 0.38 });
-  rbox(head, 0.085, 0.03, 0.04, 0.013, hair, -0.058, 0.258, -0.166, 0.1, 0, 0.22);
-  rbox(head, 0.085, 0.03, 0.04, 0.013, hair, 0.058, 0.258, -0.166, 0.1, 0, -0.22);
-  sphere(head, 0.034, skin, -0.148, 0.18, -0.015, 0.45, 1.15, 0.75, 12, 9);
-  sphere(head, 0.034, skin, 0.148, 0.18, -0.015, 0.45, 1.15, 0.75, 12, 9);
-  // Tallit edge near neck.
-  rbox(torso, 0.22, 0.035, 0.04, 0.012, tallitMat, -0.04, 0.5, -0.115, 0.2, 0.1, 0.48);
-  rbox(torso, 0.22, 0.035, 0.04, 0.012, tallitMat, 0.04, 0.5, -0.115, 0.2, -0.1, -0.48);
-  rig.head.position.z = -0.04;
-  return rig;
-}
-
-function buildWoozy() {
   const fur = new THREE.MeshStandardMaterial({ color: 0xffffff, map: getTex().furTabby, roughness: 0.93 });
   const furDark = M(0x665647, { roughness: 0.95 });
   const furLight = M(0xdfd0ba, { roughness: 0.93 });
@@ -1227,6 +1140,145 @@ function buildWoozy() {
   return rig;
 }
 
+// Woozy — blocky pale alligator in a dark tactical vest (concept sheet Woozy).
+function buildWoozy() {
+  const skin = M(0xd6dcd4, { roughness: 0.9 });
+  const skinHi = M(0xe7ebe5, { roughness: 0.88 });
+  const skinMid = M(0xc2cbc1, { roughness: 0.9 });
+  const skinDark = M(0xaab5a9, { roughness: 0.92 });
+  const vest = M(0x55595a, { roughness: 0.86 });
+  const vestDark = M(0x444849, { roughness: 0.88 });
+  const vestHi = M(0x626769, { roughness: 0.84 });
+  const marking = M(0xe9ece7, { roughness: 0.82 });
+  const mouth = M(0x16191a, { roughness: 0.88 });
+  const eyeBlack = M(0x0c0e0f, { roughness: 0.28 });
+  const eyeWhite = M(0xf4f6f3, { roughness: 0.22 });
+  const tooth = M(0xf4f5f2, { roughness: 0.55 });
+  const nostril = M(0x2a3030, { roughness: 0.85 });
+  const rig = createRig({
+    height: 1.52, hipY: 0.60, hipW: 0.145, legLen: 0.22, shinLen: 0.28,
+    shoulderX: 0.285, shoulderY: 0.43, neckY: 0.47, armLen: 0.27,
+    upperArmR: 0.08, forearmR: 0.075, thighR: 0.105, shinR: 0.09, handR: 0.075,
+    armMat: skin, foreMat: skin, handMat: skin, legMat: skin, shinMat: skin, footMat: skinMid,
+  });
+  rig.root.scale.setScalar(1.04);
+  const { torso, head, armL, armR, elbowL, elbowR, legL, legR, kneeL, kneeR } = rig;
+  const pbox = (parent, w, h, d, mat, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) =>
+    mesh(parent, new THREE.BoxGeometry(w, h, d), mat, x, y, z, rx, ry, rz);
+
+  // Remove the smooth default limbs. Rebuild every part from blocks.
+  const clearMeshes = (g) => { for (const c of [...g.children]) if (c.isMesh) g.remove(c); };
+  for (const g of [armL, armR, elbowL, elbowR, legL, legR, kneeL, kneeR]) clearMeshes(g);
+
+  // Torso and waist.
+  pbox(torso, 0.34, 0.30, 0.22, skin, 0, 0.19, 0);
+  pbox(torso, 0.17, 0.11, 0.17, skinDark, 0, 0.445, 0);
+  pbox(torso, 0.34, 0.11, 0.23, skinMid, 0, 0.025, 0);
+
+  // Dark tactical vest with blocky edges.
+  pbox(torso, 0.43, 0.35, 0.29, vest, 0, 0.22, 0);
+  pbox(torso, 0.45, 0.07, 0.31, vestDark, 0, 0.045, 0);
+  pbox(torso, 0.39, 0.30, 0.025, vestHi, 0, 0.22, -0.155);
+  pbox(torso, 0.39, 0.30, 0.025, vestHi, 0, 0.22, 0.155);
+  for (const sx of [-1, 1]) {
+    pbox(torso, 0.085, 0.065, 0.28, vestDark, sx * 0.125, 0.405, 0);
+    pbox(torso, 0.075, 0.07, 0.11, vestDark, sx * 0.10, 0.41, -0.105);
+    pbox(torso, 0.03, 0.30, 0.30, vestDark, sx * 0.222, 0.22, 0);
+  }
+
+  // White pixel markings on the vest.
+  const zF = -0.172;
+  pbox(torso, 0.30, 0.038, 0.012, marking, 0, 0.365, zF);
+  pbox(torso, 0.078, 0.19, 0.012, marking, 0, 0.285, zF);
+  for (const yy of [0.318, 0.256, 0.194]) {
+    pbox(torso, 0.11, 0.038, 0.012, marking, -0.145, yy, zF);
+    pbox(torso, 0.11, 0.038, 0.012, marking, 0.145, yy, zF);
+  }
+  pbox(torso, 0.095, 0.036, 0.012, marking, -0.15, 0.112, zF);
+  pbox(torso, 0.095, 0.036, 0.012, marking, 0.15, 0.112, zF);
+  const zB = 0.172;
+  for (const yy of [0.355, 0.285, 0.215, 0.135]) pbox(torso, 0.285, 0.036, 0.012, marking, 0, yy, zB);
+
+  // Blocky arms with long four-fingered hands.
+  const buildArm = (arm, elbow) => {
+    pbox(arm, 0.145, 0.105, 0.15, skinHi, 0, -0.01, 0);
+    pbox(arm, 0.12, 0.15, 0.125, skin, 0, -0.115, 0);
+    pbox(arm, 0.105, 0.10, 0.11, skinMid, 0, -0.23, 0);
+    pbox(elbow, 0.105, 0.16, 0.115, skin, 0, -0.09, 0);
+    pbox(elbow, 0.095, 0.09, 0.105, skinMid, 0, -0.21, 0);
+    const hand = new THREE.Group();
+    hand.position.set(0, -0.28, 0);
+    elbow.add(hand);
+    pbox(hand, 0.105, 0.075, 0.078, skinHi, 0, 0, 0);
+    for (let i = 0; i < 4; i++) {
+      pbox(hand, 0.022, 0.095, 0.05, skinHi, (i - 1.5) * 0.027, -0.078, -0.005);
+    }
+    pbox(hand, 0.03, 0.065, 0.048, skinHi, -0.066, -0.018, -0.015, 0, 0, 0.35);
+    pbox(hand, 0.03, 0.065, 0.048, skinHi, 0.066, -0.018, -0.015, 0, 0, -0.35);
+  };
+  buildArm(armL, elbowL);
+  buildArm(armR, elbowR);
+
+  // Blocky legs and large three-toed feet.
+  const buildLeg = (hip, knee) => {
+    pbox(hip, 0.17, 0.13, 0.18, skin, 0, -0.06, 0);
+    pbox(hip, 0.145, 0.11, 0.16, skinMid, 0, -0.165, -0.005);
+    pbox(knee, 0.135, 0.07, 0.145, skinDark, 0, -0.01, -0.005);
+    pbox(knee, 0.125, 0.15, 0.135, skin, 0, -0.115, 0);
+    pbox(knee, 0.115, 0.08, 0.125, skinMid, 0, -0.22, 0);
+    const foot = new THREE.Group();
+    foot.position.set(0, -0.28, 0);
+    knee.add(foot);
+    pbox(foot, 0.14, 0.07, 0.15, skinMid, 0, -0.005, 0);
+    pbox(foot, 0.19, 0.075, 0.22, skin, 0, -0.045, -0.045);
+    for (let i = -1; i <= 1; i++) {
+      pbox(foot, 0.052, 0.06, 0.10, skinHi, i * 0.066, -0.047, -0.195);
+      pbox(foot, 0.044, 0.034, 0.036, skinDark, i * 0.066, -0.052, -0.255);
+    }
+    return foot;
+  };
+  rig.footL = buildLeg(legL, kneeL);
+  rig.footR = buildLeg(legR, kneeR);
+
+  // Large blocky alligator head.
+  pbox(head, 0.38, 0.25, 0.34, skin, 0, 0.20, 0.01);
+  pbox(head, 0.34, 0.08, 0.32, skinMid, 0, 0.075, 0.01);
+  pbox(head, 0.31, 0.06, 0.30, skinHi, 0, 0.335, 0.02);
+  for (const sx of [-1, 1]) {
+    pbox(head, 0.075, 0.14, 0.20, skinMid, sx * 0.195, 0.145, -0.04);
+    pbox(head, 0.065, 0.07, 0.16, skin, sx * 0.19, 0.23, -0.02);
+    // Raised eye towers with big black square eyes.
+    pbox(head, 0.135, 0.13, 0.18, skin, sx * 0.135, 0.375, -0.06);
+    pbox(head, 0.115, 0.035, 0.16, skinHi, sx * 0.135, 0.45, -0.06);
+    pbox(head, 0.09, 0.09, 0.02, eyeBlack, sx * 0.135, 0.375, -0.158);
+    pbox(head, 0.025, 0.025, 0.014, eyeWhite, sx * 0.135 - 0.02, 0.398, -0.172);
+  }
+  // Upper snout and nostrils.
+  pbox(head, 0.35, 0.08, 0.24, skinHi, 0, 0.245, -0.26);
+  pbox(head, 0.31, 0.075, 0.22, skin, 0, 0.175, -0.27);
+  pbox(head, 0.035, 0.025, 0.03, nostril, -0.072, 0.288, -0.355);
+  pbox(head, 0.035, 0.025, 0.03, nostril, 0.072, 0.288, -0.355);
+  // Dark mouth gap, lower jaw and square teeth.
+  pbox(head, 0.335, 0.05, 0.21, mouth, 0, 0.115, -0.27);
+  pbox(head, 0.32, 0.075, 0.23, skinMid, 0, 0.07, -0.27);
+  pbox(head, 0.28, 0.03, 0.20, skinDark, 0, 0.035, -0.26);
+  for (let i = -2; i <= 2; i++) {
+    pbox(head, 0.04, 0.04, 0.018, tooth, i * 0.055, 0.125, -0.386);
+    if (i < 2) pbox(head, 0.036, 0.03, 0.018, tooth, i * 0.055 + 0.027, 0.098, -0.386);
+  }
+  for (const sx of [-1, 1]) {
+    for (let k = 0; k < 3; k++) pbox(head, 0.018, 0.036, 0.04, tooth, sx * 0.173, 0.123, -0.345 + k * 0.062);
+  }
+
+  rig.weaponBase = {
+    rifle: [0.13, 0.31, -0.20], pistol: [0.10, 0.37, -0.39],
+    melee: [0.24, 0.34, -0.26], grenade: [0.26, 0.32, -0.26],
+  };
+  rig.weaponBasePos = { x: 0.13, y: 0.31, z: -0.20 };
+  rig.weaponMount.position.set(0.13, 0.31, -0.20);
+  return rig;
+}
+
 const BUILDERS = {
   guava: buildGuava,
   opthomas: buildOpthomas,
@@ -1236,10 +1288,9 @@ const BUILDERS = {
   cri: buildCri,
   citizen: buildCitizen,
   pumpman: buildPumpman,
-  // jewysol is the aviator cat (concept sheet jewysol.png); Woozy is the
-  // Hasidic man (concept sheet Woozy.png).
-  jewysol: buildWoozy,
-  woozy: buildJewysol,
+  // jewysol is the aviator cat; Woozy is the blocky alligator.
+  jewysol: buildJewysol,
+  woozy: buildWoozy,
 };
 
 export function createCharacterModel(charId) {

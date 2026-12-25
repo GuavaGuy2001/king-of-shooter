@@ -26,10 +26,6 @@ const ASSET = 'characters/';
 const L = (en, zh) => (getLanguage() === 'zh' ? zh : en);
 const weaponName = (id) => { const w = WEAPONS[id]; return w ? t(w.nameKey) : (id || ''); };
 const charName = (id) => (CHAR_BY_ID[id] ? CHAR_BY_ID[id].name : (id || ''));
-// Saving an operator under the old id must keep the same character after the
-// jewysol/Woozy name swap (jewysol = aviator cat, Woozy = Hasidic man).
-const SWAPPED_CHAR_IDS = { woozy: 'jewysol', jewysol: 'woozy' };
-const migrateCharId = (id) => SWAPPED_CHAR_IDS[id] || id;
 
 const SHELL = `
   <div id="screen"></div>
@@ -56,8 +52,7 @@ class App {
     this.audio = new AudioEngine(this.settings);
     this.channel = new RoomChannel({ clientId: makeId('p'), name: this.name });
     const storedCharId = loadJSON(STORAGE_KEYS.character, null);
-    this.savedCharId = storedCharId ? migrateCharId(storedCharId) : null;
-    if (storedCharId && this.savedCharId !== storedCharId) saveJSON(STORAGE_KEYS.character, this.savedCharId);
+    this.savedCharId = storedCharId;
     this.screen = 'boot';
     this.roomId = null;
     this.myRoomChar = null;

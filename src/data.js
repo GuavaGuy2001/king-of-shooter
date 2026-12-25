@@ -19,7 +19,7 @@ export const CHARACTERS = [
   { id: 'opthomas', name: 'Opthomas Prime', team: 'alpha', height: 1.9, bulk: 0.96 },
   { id: 'penguz', name: 'Penguz', team: 'alpha', height: 1.38, bulk: 1.12 },
   { id: 'pumpman', name: 'Pumpman', team: 'alpha', height: 1.84, bulk: 0.94 },
-  { id: 'woozy', name: 'Woozy', team: 'alpha', height: 1.84, bulk: 0.94 },
+  { id: 'woozy', name: 'Woozy', team: 'alpha', height: 1.58, bulk: 1.04 },
   { id: 'bojack', name: 'Bojack Horseman', team: 'bravo', height: 1.92, bulk: 0.95 },
   { id: 'drallio', name: 'Drallio', team: 'bravo', height: 1.88, bulk: 1.02 },
   { id: 'cri', name: '10000xCri', team: 'bravo', height: 1.46, bulk: 1.12 },
